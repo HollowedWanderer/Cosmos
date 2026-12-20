@@ -7,8 +7,8 @@ import net.hollowed.cosmos.Cosmos;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.ObjectSelectionList;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
@@ -36,7 +36,7 @@ public abstract class ModMenuMixin extends ObjectSelectionList.Entry<@NotNull Mo
             at = @At("TAIL")
     )
     private void modifyModNameColor(
-            GuiGraphicsExtractor drawContext, int mouseX, int mouseY, boolean hovered, float delta, CallbackInfo ci
+            GuiGraphicsExtractor drawContext, boolean hovered, CallbackInfo ci
     ) {
         String modId = this.mod.getId();
         int iconSize = ModMenuConfig.COMPACT_LIST.getValue() ? 19 : 32;
@@ -68,13 +68,13 @@ public abstract class ModMenuMixin extends ObjectSelectionList.Entry<@NotNull Mo
             );
 
             // Draws the small icon
-            drawContext.blit(RenderPipelines.GUI_TEXTURED, Cosmos.id("cosmos_small_icon.png"), x + iconSize + 39, y - 3, 0, 0, 16, 16, 16, 16);
+            drawContext.blit(GuiPipeline.TEXTURED, Cosmos.id("cosmos_small_icon.png"), x + iconSize + 39, y - 3, 0, 0, 16, 16, 16, 16);
 
             // Draws the colored line below the one line of text
-            drawContext.blit(RenderPipelines.GUI_TEXTURED, Cosmos.id("cosmos_line.png"), x + iconSize + 3, y + 31, 0, 0, 76, 1, 76, 1);
+            drawContext.blit(GuiPipeline.TEXTURED, Cosmos.id("cosmos_line.png"), x + iconSize + 3, y + 31, 0, 0, 76, 1, 76, 1);
 
             // Draws the H signature
-            drawContext.blit(RenderPipelines.GUI_TEXTURED, Cosmos.id("h.png"), rowWidth - 2, y, 0, 0, 16, 16, 16, 16);
+            drawContext.blit(GuiPipeline.TEXTURED, Cosmos.id("h.png"), rowWidth - 2, y, 0, 0, 16, 16, 16, 16);
         }
     }
 }

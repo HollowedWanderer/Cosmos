@@ -1,6 +1,5 @@
 package net.hollowed.cosmos.mixin;
 
-import com.mojang.blaze3d.pipeline.*;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
 import com.mojang.renderpearl.api.buffers.GpuBuffer;
@@ -29,7 +28,7 @@ public abstract class SkyRendererMixin {
     private TextureAtlas celestialsAtlas;
 
     @Inject(method = "<init>", at = @At("TAIL"))
-    private void init(TextureManager textureManager, AtlasManager atlasManager, RenderTarget renderTarget, CallbackInfo ci) {
+    private void init(TextureManager textureManager, AtlasManager atlasManager, CallbackInfo ci) {
         CosmosStarRendering.cosmosStarVertexBuffer = CosmosStarRendering.createCosmosStars(this.celestialsAtlas);
     }
 
@@ -49,10 +48,11 @@ public abstract class SkyRendererMixin {
                 GpuBufferSlice gpuBufferSlice = RenderSystem.getDynamicUniforms()
                         .writeTransform(matrix4fStack, new Vector4f(starBrightness, CosmosConfig.twinkleFrequency.getFirst().floatValue(), CosmosConfig.twinkleFrequency.get(1).floatValue(), time));
 
-                renderPass.setPipeline(RenderSystem.getCompiledPipeline(CosmosStarRendering.COSMOS_STARS));
+                renderPass.setPipeline(RenderSystem.getCompiledPipeline(CosmosStarRendering.COSMOS_STARS, renderPass.activeSubpass()));
                 RenderSystem.bindDefaultUniforms(renderPass);
                 renderPass.setUniform("DynamicTransforms", gpuBufferSlice);
-                renderPass.setUniform("Sampler0", this.celestialsAtlas.getTextureView(), this.celestialsAtlas.getSampler());
+                TextureResources textureResources = celestialsAtlas.getTexture();
+                renderPass.setUniform("Sampler0", textureResources.textureView(), textureResources.sampler());
                 renderPass.setVertexBuffer(0, CosmosStarRendering.cosmosStarVertexBuffer.slice());
                 renderPass.setIndexBuffer(gpuBuffer, this.quadIndices.type());
                 renderPass.drawIndexed(CosmosStarRendering.cosmosStarIndexCount, 1, 0, 0, 0);

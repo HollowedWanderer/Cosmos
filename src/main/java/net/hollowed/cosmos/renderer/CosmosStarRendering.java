@@ -1,5 +1,6 @@
 package net.hollowed.cosmos.renderer;
 
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.ByteBufferBuilder;
@@ -9,11 +10,10 @@ import com.mojang.renderpearl.api.buffers.GpuBuffer;
 import com.mojang.renderpearl.api.pipeline.BlendFunction;
 import com.mojang.renderpearl.api.pipeline.ColorTargetState;
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import net.hollowed.cosmos.Cosmos;
 import net.hollowed.cosmos.config.CosmosConfig;
 import net.minecraft.client.renderer.BindGroupLayouts;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.util.ARGB;
@@ -22,12 +22,10 @@ import net.minecraft.util.RandomSource;
 import org.joml.Matrix3f;
 import org.joml.Vector3f;
 
-import static net.minecraft.client.renderer.RenderPipelines.GLOBALS_SNIPPET;
-
 public class CosmosStarRendering {
 
-    public static final RenderPipeline COSMOS_STARS = RenderPipelines.register(
-            RenderPipeline.builder(GLOBALS_SNIPPET)
+    public static final RenderPipeline COSMOS_STARS =
+            RenderPipeline.builder(RenderPipelines.GLOBALS_SNIPPET)
                     .withBindGroupLayout(BindGroupLayouts.PROJECTION)
                     .withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
                     .withBindGroupLayout(BindGroupLayouts.SAMPLER0)
@@ -37,8 +35,7 @@ public class CosmosStarRendering {
                     .withColorTargetState(new ColorTargetState(BlendFunction.OVERLAY))
                     .withVertexBinding(0, DefaultVertexFormat.POSITION_TEX_COLOR)
                     .withPrimitiveTopology(PrimitiveTopology.QUADS)
-                    .build()
-    );
+                    .build();
 
     public static int cosmosStarIndexCount;
 

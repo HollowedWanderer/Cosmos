@@ -5,8 +5,8 @@ import com.terraformersmc.modmenu.gui.widget.entries.ModListEntry;
 import com.terraformersmc.modmenu.util.mod.Mod;
 import net.hollowed.cosmos.Cosmos;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
@@ -28,7 +28,7 @@ public abstract class ModMenuEntryMixin extends Screen {
     }
 
     @Inject(method = "extractRenderState", at = @At("TAIL"))
-    public void render(GuiGraphicsExtractor drawContext, int mouseX, int mouseY, float delta, CallbackInfo ci) {
+    public void render(GuiGraphicsExtractor drawContext, CallbackInfo ci) {
         ModListEntry selectedEntry = this.selected;
         if (selectedEntry != null) {
             Mod mod = selectedEntry.getMod();
@@ -46,7 +46,7 @@ public abstract class ModMenuEntryMixin extends Screen {
 
             if ("cosmos".equals(mod.getId())) {
                 drawContext.text(this.font, Language.getInstance().getVisualOrder(trimmedName), this.rightPaneX + imageOffset, 49, nameColor, true);
-                drawContext.blit(RenderPipelines.GUI_TEXTURED, Cosmos.id("cosmos_small_icon.png"), this.rightPaneX + imageOffset + 36, 45, 0, 0, 16, 16, 16, 16);
+                drawContext.blit(GuiPipeline.TEXTURED, Cosmos.id("cosmos_small_icon.png"), this.rightPaneX + imageOffset + 36, 45, 0, 0, 16, 16, 16, 16);
             }
         }
     }
